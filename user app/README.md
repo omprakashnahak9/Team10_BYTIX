@@ -7,10 +7,9 @@ A comprehensive Android application for healthcare management, caregiver hiring,
 ### 🚀 Current Features
 - **Splash Screen**: Engaging video splash screen with app branding
 - **Landing & Onboarding**: Interactive ViewPager2-based onboarding with 3 screens showcasing app features
-- **Login Screen**: Phone number input with country code selector and validation
 
 ### 🔄 In Development
-- **OTP Verification**: Complete authentication with OTP and user details
+- **Authentication Flow**: Phone-based login with OTP verification
 - **Home Dashboard**: Daily health tracking and SOP compliance
 - **Caregiver Hiring**: Browse and book professional caregivers
 - **Medicine Store**: Order medicines and healthcare products
@@ -70,7 +69,7 @@ git clone https://github.com/omprakashnahak9/CURA.git
 
 - [x] Phase 1: Project Setup & Splash Screen
 - [x] Landing & Onboarding Pages
-- [x] Login Screen (Phone Number Input)
+- [ ] Login Screen (Phone Number Input)
 - [ ] OTP Verification
 - [ ] User Details Form
 - [ ] Phase 3: Home Dashboard
