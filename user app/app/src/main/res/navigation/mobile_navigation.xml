@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_splash">
+
+    <fragment
+        android:id="@+id/navigation_splash"
+        android:name="com.curo.compliance.ui.splash.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splash_to_landing"
+            app:destination="@id/navigation_landing"
+            app:popUpTo="@id/navigation_splash" />
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/navigation_home"
+            app:popUpTo="@id/navigation_splash" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_landing"
+        android:name="com.curo.compliance.ui.landing.LandingFragment"
+        android:label="Landing"
+        tools:layout="@layout/fragment_landing">
+        <action
+            android:id="@+id/action_landing_to_login"
+            app:destination="@id/navigation_login" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_login"
+        android:name="com.curo.compliance.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_otp"
+            app:destination="@id/navigation_otp" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_otp"
+        android:name="com.curo.compliance.ui.auth.OtpFragment"
+        android:label="OTP"
+        tools:layout="@layout/fragment_otp">
+        <action
+            android:id="@+id/action_otp_to_home"
+            app:destination="@id/navigation_home"
+            app:popUpTo="@id/navigation_splash"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_otp_to_userDetails"
+            app:destination="@id/navigation_userDetails" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_userDetails"
+        android:name="com.curo.compliance.ui.auth.UserDetailsFragment"
+        android:label="User Details"
+        tools:layout="@layout/fragment_user_details">
+        <action
+            android:id="@+id/action_userDetails_to_home"
+            app:destination="@id/navigation_home"
+            app:popUpTo="@id/navigation_splash"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.curo.compliance.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_caregiver"
+        android:name="com.curo.compliance.ui.caregiver.CaregiverFragment"
+        android:label="@string/title_caregiver"
+        tools:layout="@layout/fragment_caregiver">
+        <action
+            android:id="@+id/action_caregiver_to_details"
+            app:destination="@id/navigation_caregiver_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_caregiver_details"
+        android:name="com.curo.compliance.ui.caregiver.CaregiverDetailsFragment"
+        android:label="Caregiver Details"
+        tools:layout="@layout/fragment_caregiver_details">
+        <action
+            android:id="@+id/action_details_to_appointment"
+            app:destination="@id/navigation_appointment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_appointment"
+        android:name="com.curo.compliance.ui.caregiver.AppointmentFragment"
+        android:label="Appointment"
+        tools:layout="@layout/fragment_appointment">
+        <action
+            android:id="@+id/action_appointment_to_sop"
+            app:destination="@id/navigation_sop_selection" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_medicine"
+        android:name="com.curo.compliance.ui.medicine.MedicineFragment"
+        android:label="@string/title_medicine"
+        tools:layout="@layout/fragment_medicine" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.curo.compliance.ui.profile.ProfileFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_profile" />
+    <fragment
+        android:id="@+id/navigation_sop_selection"
+        android:name="com.curo.compliance.ui.caregiver.SopSelectionFragment"
+        android:label="Plan of Care (SOP)"
+        tools:layout="@layout/fragment_sop_selection" />
+</navigation>

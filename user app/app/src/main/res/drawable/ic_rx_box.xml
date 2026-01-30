@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:pathData="M2,2h16v16h-16z"
+        android:strokeWidth="1"
+        android:strokeColor="#8F8F8F"/>
+    <path
+        android:fillColor="#8F8F8F"
+        android:pathData="M6,6h3v1h-2v2h-1v-3z M11,6h3v3h-1v-2h-2v-1z M6,11h1v2h2v1h-3v-3z M13,11h1v3h-3v-1h2v-2z"/>
+    <!-- Simple representation of Rx Rx in a box -->
+</vector>
