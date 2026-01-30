@@ -1,19 +1,23 @@
 package com.curo.compliance.ui.caregiver
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.curo.compliance.R
+import com.curo.compliance.data.repository.PrescriptionRepository
 import com.curo.compliance.databinding.FragmentSopSelectionBinding
+import kotlinx.coroutines.launch
 
 class SopSelectionFragment : Fragment() {
 
     private var _binding: FragmentSopSelectionBinding? = null
     private val binding get() = _binding!!
+    private val prescriptionRepository = PrescriptionRepository()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,7 +40,8 @@ class SopSelectionFragment : Fragment() {
         }
 
         binding.cardUploadPrescription.setOnClickListener {
-            startMockAnalysis()
+            // Navigate to prescription upload screen
+            findNavController().navigate(R.id.action_sop_to_prescriptionUpload)
         }
 
         binding.btnSaveSop.setOnClickListener {
@@ -50,6 +55,14 @@ class SopSelectionFragment : Fragment() {
                 findNavController().navigateUp()
             }
         }
+        
+        // Check if returning from prescription analysis
+        parentFragmentManager.setFragmentResultListener("prescription_analysis", viewLifecycleOwner) { _, bundle ->
+            val analysisJson = bundle.getString("analysis_json")
+            if (analysisJson != null) {
+                displayAnalysisResult(analysisJson)
+            }
+        }
     }
 
     private fun showEditor(initialContent: String) {
@@ -60,23 +73,57 @@ class SopSelectionFragment : Fragment() {
         binding.etSopContent.setText(initialContent)
     }
 
-    private fun startMockAnalysis() {
-        binding.textSopEditorLabel.visibility = View.GONE
-        binding.etSopContent.visibility = View.GONE
-        binding.btnSaveSop.visibility = View.GONE
-        binding.layoutAiAnalysis.visibility = View.VISIBLE
-
-        // Simulate AI analysis delay
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (_binding != null) {
-                val mockSop = "Standard Operating Procedure:\n\n" +
-                        "1. Patient Monitoring: Check vital signs every 4 hours.\n" +
-                        "2. Medication Admin: 500mg Paracetamol after lunch.\n" +
-                        "3. Wound Care: Clean bandage twice daily.\n" +
-                        "4. Mobility: Assist with 10-minute walks."
-                showEditor(mockSop)
+    private fun displayAnalysisResult(analysisJson: String) {
+        try {
+            val analysis = com.google.gson.Gson().fromJson(
+                analysisJson,
+                com.curo.compliance.data.model.PrescriptionAnalysis::class.java
+            )
+            
+            // Format the SOP from analysis
+            val sopText = buildString {
+                append("${analysis.sop.title}\n\n")
+                append("Overview:\n${analysis.sop.overview}\n\n")
+                
+                append("Medicines:\n")
+                analysis.medicines.forEach { medicine ->
+                    append("• ${medicine.name} - ${medicine.dosage}\n")
+                    append("  ${medicine.frequency}, ${medicine.timing}\n")
+                    append("  Duration: ${medicine.duration}\n")
+                    if (!medicine.instructions.isNullOrEmpty()) {
+                        append("  ${medicine.instructions}\n")
+                    }
+                    append("\n")
+                }
+                
+                append("\nDaily Schedule:\n")
+                analysis.sop.schedule.forEach { schedule ->
+                    append("${schedule.time}:\n")
+                    schedule.medicines.forEach { med ->
+                        append("  • $med\n")
+                    }
+                    append("  ${schedule.instructions}\n\n")
+                }
+                
+                append("\nPrecautions:\n")
+                analysis.sop.precautions.forEach { precaution ->
+                    append("• $precaution\n")
+                }
+                
+                if (analysis.sop.warnings.isNotEmpty()) {
+                    append("\n⚠️ Warnings:\n")
+                    analysis.sop.warnings.forEach { warning ->
+                        append("• $warning\n")
+                    }
+                }
             }
-        }, 3000)
+            
+            showEditor(sopText)
+            Toast.makeText(context, "SOP generated from prescription", Toast.LENGTH_SHORT).show()
+            
+        } catch (e: Exception) {
+            Toast.makeText(context, "Error processing analysis", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onDestroyView() {

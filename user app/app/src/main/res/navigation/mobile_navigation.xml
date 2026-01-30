@@ -71,7 +71,11 @@
         android:id="@+id/navigation_home"
         android:name="com.curo.compliance.ui.home.HomeFragment"
         android:label="@string/title_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_prescriptionUpload"
+            app:destination="@id/navigation_prescription_upload" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_caregiver"
@@ -107,16 +111,42 @@
         android:id="@+id/navigation_medicine"
         android:name="com.curo.compliance.ui.medicine.MedicineFragment"
         android:label="@string/title_medicine"
-        tools:layout="@layout/fragment_medicine" />
+        tools:layout="@layout/fragment_medicine">
+        <action
+            android:id="@+id/action_medicine_to_prescriptionUpload"
+            app:destination="@id/navigation_prescription_upload" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_profile"
         android:name="com.curo.compliance.ui.profile.ProfileFragment"
         android:label="@string/title_profile"
         tools:layout="@layout/fragment_profile" />
+    
     <fragment
         android:id="@+id/navigation_sop_selection"
         android:name="com.curo.compliance.ui.caregiver.SopSelectionFragment"
         android:label="Plan of Care (SOP)"
-        tools:layout="@layout/fragment_sop_selection" />
+        tools:layout="@layout/fragment_sop_selection">
+        <action
+            android:id="@+id/action_sop_to_prescriptionUpload"
+            app:destination="@id/navigation_prescription_upload" />
+    </fragment>
+    
+    <!-- Prescription Upload Flow -->
+    <fragment
+        android:id="@+id/navigation_prescription_upload"
+        android:name="com.curo.compliance.ui.prescription.PrescriptionUploadFragment"
+        android:label="Upload Prescription"
+        tools:layout="@layout/fragment_prescription_upload">
+        <action
+            android:id="@+id/action_prescriptionUpload_to_prescriptionResults"
+            app:destination="@id/navigation_prescription_results" />
+    </fragment>
+    
+    <fragment
+        android:id="@+id/navigation_prescription_results"
+        android:name="com.curo.compliance.ui.prescription.PrescriptionResultsFragment"
+        android:label="Prescription Analysis"
+        tools:layout="@layout/fragment_prescription_results" />
 </navigation>

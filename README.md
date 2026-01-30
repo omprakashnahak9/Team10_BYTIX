@@ -6,6 +6,7 @@ A comprehensive healthcare platform consisting of multiple Android applications 
 
 ```
 Team10_BYTIX/
+├── backend/            # Python FastAPI backend with Supabase
 ├── user app/           # Patient/User facing application
 ├── caregiver app/      # Caregiver management application (Coming soon)
 ├── admin app/          # Admin dashboard application (Coming soon)
@@ -13,6 +14,20 @@ Team10_BYTIX/
 ```
 
 ## Applications
+
+### 0. Backend API
+Unified Python FastAPI backend serving all applications.
+
+**Tech Stack:** Python, FastAPI, Supabase (PostgreSQL), JWT Authentication
+
+**Features:**
+- RESTful API endpoints
+- Phone-based OTP authentication
+- Role-based access control
+- Real-time database with Supabase
+- File storage for medical documents
+
+[View Backend README](backend/README.md)
 
 ### 1. User App (Patient Application)
 Healthcare compliance and management app for patients.
